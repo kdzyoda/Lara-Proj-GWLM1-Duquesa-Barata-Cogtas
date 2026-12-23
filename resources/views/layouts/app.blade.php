@@ -74,6 +74,32 @@
                     Contact
                 </a>
 
+                @auth
+                    <a
+                        href="{{ route('dashboard') }}"
+                        class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"
+                        @if(request()->routeIs('dashboard')) aria-current="page" @endif
+                    >
+                        Dashboard
+                    </a>
+                @else
+                    <a
+                        href="{{ route('login') }}"
+                        class="{{ request()->routeIs('login') ? 'active' : '' }}"
+                        @if(request()->routeIs('login')) aria-current="page" @endif
+                    >
+                        Login
+                    </a>
+
+                    <a
+                        href="{{ route('register') }}"
+                        class="{{ request()->routeIs('register') ? 'active' : '' }}"
+                        @if(request()->routeIs('register')) aria-current="page" @endif
+                    >
+                        Register
+                    </a>
+                @endauth
+
             </div>
         </nav>
     </header>
@@ -82,6 +108,18 @@
          INDIVIDUAL PAGE CONTENT
     ========================================= -->
     <main id="main-content">
+        @if(session('success'))
+            <div role="status" style="max-width: 1120px; margin: 1rem auto 0; padding: 0.85rem 1.25rem; border-radius: 10px; background: #ecfdf3; border: 1px solid #abefc6; color: #067647; font-weight: 600;">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div role="alert" style="max-width: 1120px; margin: 1rem auto 0; padding: 0.85rem 1.25rem; border-radius: 10px; background: #fef3f2; border: 1px solid #fecdca; color: #b42318; font-weight: 600;">
+                {{ session('error') }}
+            </div>
+        @endif
+
         @yield('content')
     </main>
 
